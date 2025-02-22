@@ -226,9 +226,9 @@ type ReportSummaryDataReq struct {
 }
 
 type ReportSummaryReqstruct struct {
-	Data             ReportSummaryDataReq
-	ErrorCode        uint
-	ErrorDescription string
+	Data             ReportSummaryDataReq `json:"data"`
+	ErrorCode        uint                 `json:"error_code"`
+	ErrorDescription string               `json:"error_description"`
 }
 
 func fetchQ(str string) string {
@@ -255,12 +255,23 @@ func getClient() *http.Client {
 		Jar: jar,
 	}
 	homereq, err := http.NewRequest("GET", "https://xueqiu.com", nil)
-	homereq.Header.Set("user-agent", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.93 Safari/537.36")
+	homereq.Header.Set("user-agent", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36")
 	if err != nil {
 		log.Fatal(err)
 	}
 	fmt.Println(homereq.URL.String())
 	resp, err := client.Do(homereq)
+	if err != nil {
+		log.Fatal("Errored when sending request to the server")
+	}
+	fmt.Println(resp.Status)
+	homereq, err = http.NewRequest("GET", "https://xueqiu.com/?md5__1038=QqGxcDnDyiitnD05o4%2BrhYawRnDB7iiaoD", nil)
+	homereq.Header.Set("user-agent", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(homereq.URL.String())
+	resp, err = client.Do(homereq)
 	if err != nil {
 		log.Fatal("Errored when sending request to the server")
 	}
@@ -319,7 +330,6 @@ func getReportSummary() {
 		var reportSummaryReqstruct ReportSummaryReqstruct
 
 		json.NewDecoder(resp.Body).Decode(&reportSummaryReqstruct)
-		fmt.Println(reportSummaryReqstruct)
 		for _, reportSummaryReq := range reportSummaryReqstruct.Data.List {
 			var reportSummary ReportSummary
 			db.Where("company_code = ? AND report_name = ?", code, reportSummaryReq.ReportName).First(&reportSummary)
@@ -1155,7 +1165,7 @@ func getBalance() {
 
 // parse xueqiu company's finace data
 func main() {
-	getCompanies()
+	// getCompanies()
 	// os.Setenv("HTTP_PROXY", "http://127.0.0.1:8008")
 	getReportSummary()
 	getIncome()
