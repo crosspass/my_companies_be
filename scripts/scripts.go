@@ -21,6 +21,7 @@ import (
 )
 
 // var dsn = "host=localhost user=wu password=gorm dbname=my_companies port=5432 sslmode=disable TimeZone=Asia/Shanghai"
+var md5 string
 var db *gorm.DB
 
 func init() {
@@ -265,7 +266,7 @@ func getClient() *http.Client {
 		log.Fatal("Errored when sending request to the server")
 	}
 	fmt.Println(resp.Status)
-	homereq, err = http.NewRequest("GET", "https://xueqiu.com/?md5__1038=QqGxcDnDyiitnD05o4%2BrhYawRnDB7iiaoD", nil)
+	homereq, err = http.NewRequest("GET", fmt.Sprintf("https://xueqiu.com/?md5__1038=%s", md5), nil)
 	homereq.Header.Set("user-agent", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36")
 	if err != nil {
 		log.Fatal(err)
@@ -1165,8 +1166,13 @@ func getBalance() {
 
 // parse xueqiu company's finace data
 func main() {
-	// getCompanies()
+	if len(os.Args) < 2 {
+		fmt.Println("用法: go run scripts.go <md5值>")
+		os.Exit(1)
+	}
+	md5 = os.Args[1]
 	// os.Setenv("HTTP_PROXY", "http://127.0.0.1:8008")
+	// getCompanies()
 	getReportSummary()
 	getIncome()
 	getCashFlow()
