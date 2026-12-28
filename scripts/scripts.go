@@ -281,6 +281,7 @@ func getClient() *http.Client {
 }
 
 func getReportSummary() {
+	fmt.Println("fetch report summary")
 	var companies []models.Company
 	var reportSummaries []ReportSummary
 	var companyCodes []string
@@ -1174,7 +1175,7 @@ func main() {
 	// os.Setenv("HTTP_PROXY", "http://127.0.0.1:8008")
 	// getCompanies()
 	getReportSummary()
-	getIncome()
-	getCashFlow()
-	getBalance()
+	// getIncome()
+	// getCashFlow()
+	// getBalance()
 }

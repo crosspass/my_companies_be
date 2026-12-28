@@ -220,5 +220,6 @@ func setupRouter() *gin.Engine {
 func main() {
 	// Read
 	r := setupRouter()
-	r.Run() // listen and serve on 0.0.0.0:8080 (for windows "localhost:8080")
+	port := viper.GetString("port")
+	r.Run(fmt.Sprintf(":%s", port)) // listen and serve on 0.0.0.0:8080 (for windows "localhost:8080")
 }

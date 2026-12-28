@@ -1,0 +1,9 @@
+dbUser  wu my_companies
+
+2025/02/21 23:07:06 [35m/Users/wu/github.com/my-companies-be/connect/init.go:29
+[0m[31m[error] [0mfailed to initialize database, got error failed to connect to `host=localhost user=wu database=my_companies`: dial error (dial tcp [::1]:5432: connect: connection refused)
+panic: fatal error config file: failed to connect to `host=localhost user=wu database=my_companies`: dial error (dial tcp [::1]:5432: connect: connection refused)
+
+goroutine 1 [running]:
+github.com/my-companies-be/connect.init.0()
+	/Users/wu/github.com/my-companies-be/connect/init.go:31 +0x408
