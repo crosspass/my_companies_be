@@ -181,6 +181,8 @@ func setupRouter() *gin.Engine {
 	r.GET("/cashFlows", cashFlows)
 	r.GET("/balances", balances)
 	r.POST("/users/register", controllers.RegisterUser)
+	r.POST("/users/forgotPassword", controllers.ForgotPassword)
+	r.POST("/users/resetPassword", controllers.ResetPassword)
 	r.POST("/users/login", controllers.Login)
 	r.GET("/users/active", controllers.ActiveUser)
 	r.GET("/user/info", controllers.Info)

@@ -2,8 +2,7 @@ package mailer
 
 import (
 	"bytes"
-	"fmt"
-	"log"
+	"mime"
 	"net/smtp"
 	"text/template"
 
@@ -21,9 +20,7 @@ func init() {
 		log.Fatal(err)
 	}
 }
-
-// SendActiveAccount send mail to active account by link
-func SendActiveAccount(u *models.User) {
+func SendActiveAccount(u *models.User) error {
 	from := viper.GetString("from")
 	password := viper.GetString("password")
 	host := viper.GetString("host")
@@ -39,33 +36,37 @@ func SendActiveAccount(u *models.User) {
 	smtpAddress := smtpHost + ":" + smtpPort
 
 	// Authentication.
-	auth := smtp.PlainAuth("", from, password, smtpHost)
+	auth := smtp.PlainAuth(from, from, password, smtpHost)
 	path := viper.GetString("tmplates") + "register.html"
 
 	t, err := template.ParseFiles(path)
 
 	if err != nil {
-		fmt.Println(err)
+		return err
 	}
 
 	var body bytes.Buffer
 
-	mimeHeaders := "MIME-version: 1.0;\nContent-Type: text/html; charset=\"UTF-8\";\n\n"
-	body.Write([]byte(fmt.Sprintf("Subject: 账号激活邮件 \n%s\n\n", mimeHeaders)))
+	mimeHeaders := "MIME-Version: 1.0\r\nContent-Type: text/html; charset=\"UTF-8\"\r\n"
+	subject := mime.BEncoding.Encode("UTF-8", "账号激活邮件")
+	body.Write([]byte(fmt.Sprintf("From: %s\r\nTo: %s\r\nSubject: %s\r\n%s\r\n", from, u.Email, subject, mimeHeaders)))
 
-	t.Execute(&body, struct {
+	if err := t.Execute(&body, struct {
 		Token string
 		Host  string
 	}{
 		Token: u.RegisterToken,
-		Host: host,
-	})
+		Host:  host,
+	}); err != nil {
+		return err
+	}
 
 	// Sending email.
+	auth = smtp.PlainAuth("", from, password, smtpHost)
 	err = smtp.SendMail(smtpAddress, auth, from, to, body.Bytes())
 	if err != nil {
 		log.Println(err)
-		return
+		return err
 	}
 	log.Println("Email Sent!")
-}
+	return nil

@@ -52,7 +52,7 @@ CREATE INDEX IF NOT EXISTS companies_deleted_at_index ON companies USING btree(d
 CREATE INDEX IF NOT EXISTS Profits_deleted_at_index ON profits USING btree(deleted_at);
 
 /*
- * comment for chart  
+ * comment for chart
  */
 CREATE TABLE IF NOT EXISTS comments (
   id SERIAL,
@@ -645,3 +645,13 @@ ALTER TABLE
 ADD
   COLUMN IF NOT EXISTS business_id bigint;
 CREATE INDEX IF NOT EXISTS csvs_business_id_index ON csvs(business_id);
+
+ALTER TABLE
+  users
+ADD
+  COLUMN IF NOT EXISTS password_reset_token text;
+
+ALTER TABLE
+  users
+ADD
+  COLUMN IF NOT EXISTS password_reset_expires_at timestamptz;

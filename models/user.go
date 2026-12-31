@@ -15,16 +15,18 @@ import (
 // User for model
 type User struct {
 	gorm.Model
-	UserName      string
-	FullName      string
-	Email         string
-	RegisterToken string    `json:"-"`
-	ActiveTime    time.Time `json:"-"`
-	PasswordHash  string    `json:"-"`
-	PasswordSalt  string    `json:"-"`
-	IsActived     bool
-	Session       Session   `json:"-"`
-	Companies     []Company `gorm:"many2many:users_companies;"`
+	UserName               string
+	FullName               string
+	Email                  string
+	RegisterToken          string    `json:"-"`
+	ActiveTime             time.Time `json:"-"`
+	PasswordResetToken     string    `json:"-"`
+	PasswordResetExpiresAt time.Time `json:"-"`
+	PasswordHash           string    `json:"-"`
+	PasswordSalt           string    `json:"-"`
+	IsActived              bool
+	Session                Session   `json:"-"`
+	Companies              []Company `gorm:"many2many:users_companies;"`
 }
 
 // Active user
