@@ -2,6 +2,8 @@ package mailer
 
 import (
 	"bytes"
+	"fmt"
+	"log"
 	"mime"
 	"net/smtp"
 	"text/template"
@@ -20,6 +22,8 @@ func init() {
 		log.Fatal(err)
 	}
 }
+
+// SendActiveAccount send mail to active account by link
 func SendActiveAccount(u *models.User) error {
 	from := viper.GetString("from")
 	password := viper.GetString("password")
@@ -70,3 +74,4 @@ func SendActiveAccount(u *models.User) error {
 	}
 	log.Println("Email Sent!")
 	return nil
+}
